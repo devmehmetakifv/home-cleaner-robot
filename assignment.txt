@@ -1,0 +1,162 @@
+ISTANBUL HEALTH AND TECHNOLOGY
+UNIVERSITY
+DEPARTMENT OF COMPUTER/SOFTWARE
+ENGINEERING
+CSE412 ROBOTICS COURSE (FALL TERM) –
+SECTION 1/2
+HomeCleanerBot Project
+(SLAM + NAV2 + Coverage Planner)
+Presentation Week: 29/30.12.2025
+Report Submission Deadline: 04.01.2026 (23:59 TRT)
+Contents
+1 Project Objective 3
+2 Team Structure 3
+3 Technical Requirements 3
+3.1 1. Home Layout Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3.2 2. Sensor Selection (Free Choice) . . . . . . . . . . . . . . . . . . . . . . 3
+3.3 3. SLAM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3.4 4. Navigation 2 (Nav2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.5 5. Coverage Planner (Mandatory Selection) . . . . . . . . . . . . . . . . 4
+3.6 6. Robot Behavior . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+4 RViz Command Interface 4
+5 Dockerization (Mandatory) 5
+6 Video Requirements 5
+7 Presentation Requirements 5
+8 Report Requirements 6
+9 Deliverables 6
+1
+10 Evaluation Rubric (100 Points) 6
+11 Academic Integrity 7
+2
+1 Project Objective
+This project requires the development of an autonomous indoor cleaning robot simulation
+called HomeCleanerBot, to be completed by teams of two students. The objective is to
+create a simulated home environment, generate a map using SLAM, perform autonomous
+navigation using Nav2, conduct a coverage-based cleaning task, and finally return the
+robot to its charging station at the end of the operation.
+Your Docker environment must run Ubuntu 22.04 and ROS 2 Humble. You may use
+either Gazebo Garden or Gazebo Harmonic.
+2 Team Structure
+• The project must be completed by teams of two.
+• Every student must actively contribute to all phases of the project.
+• Work distribution must be clearly indicated in the final project report.
+3 Technical Requirements
+3.1 1. Home Layout Model
+• Students must design a 2+1 home layout.
+• Walls are mandatory.
+• Furniture (tables, chairs, sofas, etc.) is optional.
+• The home layout may be created using SDF or URDF + world files.
+3.2 2. Sensor Selection (Free Choice)
+• Students are free to choose the sensors used in the robot.
+• Example options:
+– LiDAR Sensor
+– Camera Sensor
+– Bumper Sensor
+3.3 3. SLAM
+• slam_toolbox is mandatory.
+• During the first run, the robot must explore the environment and generate a map.
+• The generated map must be saved to disk.
+3
+3.4 4. Navigation 2 (Nav2)
+• Nav2 must be fully configured and operational.
+• Students are free to choose the planner, controller, BT navigator, etc.
+3.5 5. Coverage Planner (Mandatory Selection)
+• Students must select one of Nav2’s coverage planner plugins.
+• The plugin selection must be justified in the report.
+• The robot must perform a full coverage cleaning operation.
+3.6 6. Robot Behavior
+The following behaviors are mandatory:
+1. Mapping (First Run):
+• The robot explores the environment (manual or autonomous).
+• A map is generated and saved.
+2. Cleaning Mode:
+• When “start cleaning” is triggered via RViz, the coverage task begins.
+• The robot must navigate through the home using the selected coverage planner.
+3. Saved Map Mode (Subsequent Runs):
+• The robot loads the previously saved map.
+• Cleaning begins immediately using the coverage planner.
+4. Docking Mode:
+• When the cleaning task is complete or the “stop cleaning” command is issued,
+• The robot returns to its charging station.
+4 RViz Command Interface
+At minimum, the following commands must be triggered from RViz:
+• Start Cleaning
+• Stop Cleaning
+This must be documented in the report.
+4
+5 Dockerization (Mandatory)
+• The entire project must run inside Docker.
+• A single Docker image must be produced:
+docker build -t homecleanerbot .
+• Running the image:
+docker run -- rm homecleanerbot
+• The image and its structure must be explained in the report.
+6 Video Requirements
+1. The faces of both team members must be visible.
+2. The home layout must be introduced.
+3. The mapping phase must be shown.
+4. The cleaning phase must be presented (accelerated/fast-forward allowed).
+5. Docking (return to charger) must be shown.
+6. Docker build and run steps must be shown.
+Minimum video duration: 5 minutes YouTube → Unlisted
+7 Presentation Requirements
+The presentation should include:
+• Home layout explanation
+• Sensor selection
+• SLAM architecture
+• Coverage planner selection and justification
+• Robot behaviors
+• Screenshots/video excerpts
+• Challenges and observations
+5
+8 Report Requirements
+The PDF report must include:
+• Introduction
+• Home layout and sensors
+• SLAM design
+• Nav2 configuration
+• Coverage planner selection
+• Docker architecture
+• RViz interaction (start/stop)
+• Experimental results
+• Video link
+• GitHub repository link
+• Work distribution between teammates
+9 Deliverables
+• PDF Report
+• Video (Unlisted YouTube)
+• Presentation (PDF or PPT) (Separately graded)
+• Docker Image (Dockerfile + buildable image)
+• Source Code (Full ROS 2 workspace)
+• Public GitHub repository
+10 Evaluation Rubric (100 Points)
+• Home layout – 10
+• SLAM (slam_toolbox) – 15
+• Nav2 configuration – 15
+• Coverage planner justification + performance – 15
+• Robot behaviors (mapping–cleaning–docking) – 15
+• Video – 15
+• Report – 15
+6
+11 Academic Integrity
+• All work must be original.
+• SSF verification missing → assignment not evaluated.
+7
+REPORT TEMPLATE
+CSE412 ROBOTICS COURSE – PROJECT REPORT
+HomeCleanerBot Project
+Name Student 1:
+Student ID 1:
+Name Student 2:
+Student ID 2:
+1. Introduction
+2. Home Layout and Sensors
+3. SLAM (slam_toolbox)
+4. Nav2 Configuration
+5. Coverage Planner Selection
+6. Robot Behaviors
+7. Docker Structure
+8. Experimental Results
+9. Work Distribution
+10. Video and Repository Links
+8
