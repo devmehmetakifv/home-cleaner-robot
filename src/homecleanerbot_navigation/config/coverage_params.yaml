@@ -1,0 +1,57 @@
+# Coverage Planner configuration for HomeCleanerBot
+# Using waypoint-based boustrophedon coverage pattern
+
+coverage_planner:
+  ros__parameters:
+    use_sim_time: true
+    
+    # Coverage parameters
+    swath_width: 0.35  # Robot diameter / cleaning width
+    overlap: 0.05      # Overlap between swaths for complete coverage
+    
+    # Home coverage zones (polygon vertices in map frame)
+    # Living Room Zone
+    living_room:
+      enabled: true
+      polygon: [
+        [0.5, 3.5],
+        [7.5, 3.5],
+        [7.5, 5.5],
+        [0.5, 5.5]
+      ]
+    
+    # Bedroom 1 Zone
+    bedroom1:
+      enabled: true
+      polygon: [
+        [0.5, 0.5],
+        [2.0, 0.5],
+        [2.0, 2.5],
+        [0.5, 2.5]
+      ]
+    
+    # Hall Zone
+    hall:
+      enabled: true
+      polygon: [
+        [3.0, 0.5],
+        [5.0, 0.5],
+        [5.0, 2.5],
+        [3.0, 2.5]
+      ]
+    
+    # Bedroom 2 Zone
+    bedroom2:
+      enabled: true
+      polygon: [
+        [6.0, 0.5],
+        [7.5, 0.5],
+        [7.5, 2.5],
+        [6.0, 2.5]
+      ]
+    
+    # Charging station location (docking pose)
+    docking_station:
+      x: 1.0
+      y: 5.0
+      yaw: 0.0

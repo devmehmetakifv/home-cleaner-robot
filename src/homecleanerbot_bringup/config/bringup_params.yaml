@@ -1,0 +1,24 @@
+# Bringup configuration
+
+bringup:
+  ros__parameters:
+    use_sim_time: true
+    
+    # Default operation mode
+    default_mode: "mapping"  # or "cleaning"
+    
+    # Map file location
+    map_file: "/home/ros2_ws/maps/home_map.yaml"
+    
+    # Docking station pose
+    docking_station:
+      x: 1.0
+      y: 5.0
+      yaw: 0.0
+    
+    # Robot spawn pose
+    spawn_pose:
+      x: 1.0
+      y: 5.0
+      z: 0.1
+      yaw: 0.0

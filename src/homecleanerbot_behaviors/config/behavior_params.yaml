@@ -1,0 +1,30 @@
+# Behavior Manager Configuration
+
+behavior_manager:
+  ros__parameters:
+    use_sim_time: true
+    
+    # Docking station position
+    docking_x: 1.0
+    docking_y: 5.0
+    docking_yaw: 0.0
+    
+    # Map save path
+    map_save_path: "/home/ros2_ws/maps/home_map"
+
+coverage_path_planner:
+  ros__parameters:
+    use_sim_time: true
+    
+    # Coverage parameters
+    swath_width: 0.35
+    overlap: 0.05
+    
+    # Docking station
+    docking_x: 1.0
+    docking_y: 5.0
+    docking_yaw: 0.0
+
+cleaning_controller:
+  ros__parameters:
+    use_sim_time: true

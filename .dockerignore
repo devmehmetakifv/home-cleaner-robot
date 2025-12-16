@@ -1,0 +1,35 @@
+# Build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ROS
+*.bag
+*.db3
+
+# Maps (keep template, ignore generated)
+maps/*.pgm
+maps/*.yaml
+!maps/.gitkeep
+
+# Logs
+*.log
+
+# Docker
+.docker/
